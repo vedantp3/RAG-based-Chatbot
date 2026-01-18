@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local LLM Medical Chatbot</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; background-color: #f4f4f4; }
+        .container { background-color: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1 { color: #333; }
+        .status { padding: 10px; margin-bottom:15px; border-radius: 4px; }
+        .status-ready { background-color: #e7f4e4; color: #3c763d; border: 1px solid #d6e9c6; }
+        .status-error { background-color: #f2dede; color: #a94442; border: 1px solid #ebccd1; }
+        textarea { width: 95%; padding: 10px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 4px; }
+        input[type="submit"] { background-color: #5cb85c; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; }
+        input[type="submit"]:hover { background-color: #4cae4c; }
+        .response { margin-top: 20px; padding: 15px; background-color: #e9e9ff; border-left: 5px solid #4a4aff; white-space: pre-wrap; }
+        .error { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Local LLM Medical Encyclopedia Chatbot</h1>
+
+        {% if bot_status_message %}
+            <div class="status status-error">{{ bot_status_message }}</div>
+        {% elif bot_ready %}
+            <div class="status status-ready">Chatbot is ready! Ask a question about the medical encyclopedia.</div>
+        {% else %}
+            <div class="status status-error">Chatbot is initializing or not ready. Please check server logs if this persists.</div>
+        {% endif %}
+
+        <form method="POST" action="/get_response">
+            <textarea name="query" rows="4" placeholder="e.g., What is Aarskog syndrome?">{{ query }}</textarea><br>
+            <input type="submit" value="Ask" {% if not bot_ready %}disabled{% endif %}>
+        </form>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        {% if response %}
+            <h2>Response:</h2>
+            <div class="response">{{ response }}</div>
+        {% endif %}
+    </div>
+</body>
+</html>

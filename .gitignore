@@ -1,0 +1,71 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+ENV/
+env/
+.venv/
+
+# LLM Models (large files - download separately)
+models/*.gguf
+models/*.bin
+*.gguf
+*.bin
+
+# ChromaDB / Vector Store (regenerated from source)
+chroma_db/
+chroma_store/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment Variables
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+logs/
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+
+# Cache
+.cache/
+*.cache
+
+# Scraped data (optional - uncomment if you want to include)
+# scraped_data.json
+
+# PDF files (optional - uncomment if you want to include sample data)
+# *.pdf

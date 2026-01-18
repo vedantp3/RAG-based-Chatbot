@@ -1,0 +1,65 @@
+<button id="chatbot-toggle-button">Chat with Us!</button>
+
+    <!-- Chatbot Popup Container -->
+    <div id="chatbot-popup" style="display: none; position: fixed; bottom: 20px; right: 20px; width: 350px; height: 500px; border: 1px solid #ccc; background-color: white; box-shadow: 0 0 10px rgba(0,0,0,0.1); border-radius: 10px; z-index: 1000; display: flex; flex-direction: column;">
+      <div id="chatbot-header" style="background-color: #007bff; color: white; padding: 10px; border-top-left-radius: 10px; border-top-right-radius: 10px; display: flex; justify-content: space-between; align-items: center;">
+        <span>Website Helper</span>
+        <button id="chatbot-close-button" style="background: none; border: none; color: white; font-size: 1.2em; cursor: pointer;">×</button>
+      </div>
+      <div id="chatbot-messages" style="flex-grow: 1; padding: 10px; overflow-y: auto; border-bottom: 1px solid #eee;">
+        <div class="bot-message">Hello! How can I help you with information from this website?</div>
+      </div>
+      <div id="chatbot-input-area" style="padding: 10px; display: flex;">
+        <input type="text" id="chatbot-input" placeholder="Ask a question..." style="flex-grow: 1; padding: 8px; border: 1px solid #ccc; border-radius: 5px;">
+        <button id="chatbot-send-button" style="margin-left: 5px; padding: 8px 12px; background-color: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer;">Send</button>
+      </div>
+      <div id="chatbot-status" style="padding: 5px 10px; font-size: 0.8em; text-align: center; background-color: #f0f0f0; border-bottom-left-radius: 10px; border-bottom-right-radius: 10px;">Ready</div>
+    </div>
+
+
+<style>
+      #chatbot-toggle-button {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        padding: 10px 15px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        z-index: 999;
+      }
+
+      .user-message {
+        text-align: right;
+        margin: 5px 0;
+        padding: 8px 12px;
+        background-color: #dcf8c6;
+        border-radius: 10px 10px 0 10px;
+        margin-left: auto;
+        max-width: 80%;
+        word-wrap: break-word;
+      }
+
+      .bot-message {
+        text-align: left;
+        margin: 5px 0;
+        padding: 8px 12px;
+        background-color: #f1f0f0;
+        border-radius: 10px 10px 10px 0;
+        margin-right: auto;
+        max-width: 80%;
+        word-wrap: break-word;
+      }
+
+      #chatbot-status.loading {
+        background-color: #ffc107;
+      }
+
+      #chatbot-status.error {
+        background-color: #dc3545;
+        color: white;
+      }
+    </style>
